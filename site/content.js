@@ -5,6 +5,7 @@ window.PORTFOLIO = {
  headline:['Ideas, made','tangible.'],
  introduction:'Student developer · AI explorer · Building useful tools.',
  github:'https://github.com/himangshurajg-bit',
+ lounge:'https://lounge.ai/@himangshurajg',
  about:'I’m Himangshu Raj Gogoi. I’m 17 years old and currently studying in Class 12 at New Star Senior Secondary School. I’m also preparing for the JEE exam. Here, I share the projects I’m working on and the ideas I’m exploring.',
  education:'Class 12\nNew Star Senior Secondary School',achievements:'',location:'Majpather No. 1, Tinkhong, Dibrugarh, Assam, India',skills:[],contact:'himangshurajg@gmail.com',
  projects:[

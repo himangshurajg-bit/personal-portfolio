@@ -4,6 +4,10 @@ Liquid-glass personal portfolio with an animated 3D name treatment, layered glas
 
 Live site: https://himangshurajg-bit.github.io/personal-portfolio/
 
+[![Himangshu Raj Gogoi on AI Lounge](https://lounge.ai/api/badge/himangshurajg)](https://lounge.ai/@himangshurajg)
+
+Find me on [AI Lounge](https://lounge.ai/@himangshurajg) and on [GitHub](https://github.com/himangshurajg-bit).
+
 ## Edit and publish
 
 Edit `site/content.js` for portfolio content, `site/index.html`, `site/style.css` and `site/main.js` for presentation.
