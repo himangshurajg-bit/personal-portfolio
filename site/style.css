@@ -407,3 +407,16 @@ body{isolation:isolate}
 footer nav a[href*="lounge.ai"]{font-weight:500}
 @media (max-width:640px){.lounge-badge-row{margin-top:14px;gap:10px}.lounge-badge img{height:26px}.about-lounge .lounge-badge img,.contact-lounge-badge .lounge-badge img{height:26px}}
 @media (prefers-reduced-motion:reduce){.lounge-badge:hover{transform:none}}
+
+/* RajTune real screenshot banner — additive strip under the hero orb (Dec 11 2026) */
+.music-banner{display:grid;grid-template-columns:.9fr 1.35fr;gap:32px;align-items:center;padding:30px;border-radius:27px;margin:14px 0 26px}
+.music-banner-eyebrow{font-size:9px;letter-spacing:2px;font-weight:600;color:var(--accent);display:block}
+.music-banner-title{font:400 40px/1.08 var(--serif);letter-spacing:-1.2px;margin:14px 0 12px;text-shadow:0 1px rgba(255,255,255,.6)}
+.music-banner-text{font-size:13px;line-height:1.75;margin:0 0 20px}
+.music-banner-actions{display:flex;gap:10px;flex-wrap:wrap}
+.music-banner-figure{margin:0}
+.music-banner-figure img{display:block;width:100%;height:280px;object-fit:cover;object-position:center;border-radius:18px;border:1px solid var(--line)}
+.music-banner-figure figcaption{margin-top:10px;font-size:10px;color:var(--muted);line-height:1.5}
+@media(prefers-reduced-motion:no-preference){.music-banner-figure img{transition:transform .3s ease}.music-banner:hover .music-banner-figure img{transform:translateY(-2px)}}
+@media(max-width:800px){.music-banner{grid-template-columns:1fr;padding:24px}.music-banner-figure img{height:220px}.music-banner-title{font-size:32px}}
+@media(max-width:680px){.music-banner{padding:20px;border-radius:22px;margin:8px 0 18px}.music-banner-figure img{height:180px}.music-banner-actions .button{font-size:11px;min-height:48px}}
