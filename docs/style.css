@@ -402,6 +402,8 @@ body{isolation:isolate}
 .about-lounge .lounge-badge img{height:28px}
 .contact-lounge{display:inline-block;margin-top:14px;font-size:11px;font-weight:500;letter-spacing:.2px;position:relative;z-index:1}
 .contact-lounge:hover{text-decoration:underline;text-underline-offset:4px}
+.contact-whatsapp,.contact-telegram{display:inline-block;margin:14px 20px 0 0;font-size:11px;font-weight:500;letter-spacing:.2px;position:relative;z-index:1}
+.contact-whatsapp:hover,.contact-telegram:hover{text-decoration:underline;text-underline-offset:4px}
 .contact-lounge-badge{margin-top:16px;position:relative;z-index:1}
 .contact-lounge-badge .lounge-badge img{height:28px}
 footer nav a[href*="lounge.ai"]{font-weight:500}
