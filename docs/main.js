@@ -35,7 +35,7 @@
  preview.querySelector('.preview-close').addEventListener('click',()=>preview.close());preview.addEventListener('close',()=>{content.replaceChildren();content.classList.remove('image-enlarged');root.classList.remove('previewing');previewSource?.focus({preventScroll:true})});
  // Shared 3D module powers the visible home orb and the detailed explorer.
  const orbOpenButtons=[...document.querySelectorAll('.orb-open')];let orbModule;
- requestAnimationFrame(()=>{orbModule ||= import('./orb.js');orbModule.then(m=>m.mountHeroOrb()).catch(()=>{orbModule=null})});orbOpenButtons.forEach(button=>button.addEventListener('click',async()=>{orbOpenButtons.forEach(item=>item.disabled=true);try{orbModule ||= import('./orb.js');(await orbModule).openOrb()}catch{orbModule=null;orbOpenButtons.forEach(item=>item.textContent='Retry orb explorer')}finally{orbOpenButtons.forEach(item=>item.disabled=false)}}));
+ const mountHeroOrb=()=>requestAnimationFrame(()=>{orbModule ||= import('./orb.js');orbModule.then(m=>m.mountHeroOrb()).catch(()=>{orbModule=null})});if(root.classList.contains('entry-playing'))document.addEventListener('portfolio:entry-end',mountHeroOrb,{once:true});else mountHeroOrb();orbOpenButtons.forEach(button=>button.addEventListener('click',async()=>{orbOpenButtons.forEach(item=>item.disabled=true);try{orbModule ||= import('./orb.js');(await orbModule).openOrb()}catch{orbModule=null;orbOpenButtons.forEach(item=>item.textContent='Retry orb explorer')}finally{orbOpenButtons.forEach(item=>item.disabled=false)}}));
  // Compositor-driven glass wallpaper: actual perspective faces, no render loop or eager WebGL.
  const backdrop=document.querySelector('.ambient');
  const wallpaper=node('div','glass-wallpaper');wallpaper.setAttribute('aria-hidden','true');

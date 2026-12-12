@@ -55,7 +55,7 @@
   }
   function flush(){scheduled=false;const list=[...pending];pending.clear();for(const n of list)prepare(n)}
   function queue(n){if(!n?.isConnected||n.closest(exclude))return;pending.add(n);if(!scheduled){scheduled=true;requestAnimationFrame(flush)}}
-  prepare(document.body);
+  if(root.classList.contains('entry-playing')){prepare(document.querySelector('.hero-copy'));document.addEventListener('portfolio:entry-end',()=>prepare(document.body),{once:true})}else prepare(document.body);
   new MutationObserver(records=>{
     for(const change of records){
       if(change.type==='childList'){

@@ -104,7 +104,7 @@
   later(()=>{phase.textContent='REVEALING YOUR PORTFOLIO'},4100);
   later(()=>{minElapsed=true;dismiss()},5200);
   // Never strand a visitor on a failed or very slow resource. Do not invent 100% on timeout.
-  later(cleanup,8000);
+  later(()=>{if(!closing){closing=true;arrival.classList.add('arrival-complete');later(cleanup,600)}},8000);
   }
   replay.addEventListener('click',()=>startOpening(true));
   // Each regular visit gets the opening; no session/once-only suppression.

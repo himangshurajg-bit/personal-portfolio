@@ -45,7 +45,7 @@ export function mountHeroOrb(){
  const toggle=document.createElement('button');toggle.className='hero-signal-toggle glass-control';toggle.type='button';toggle.setAttribute('aria-label','Toggle home orb neural light');
  const qualityLabel=document.createElement('label');qualityLabel.className='hero-quality-control glass-control';qualityLabel.textContent='Render ';const qualitySelect=document.createElement('select');qualitySelect.setAttribute('aria-label','Home orb render quality');qualitySelect.innerHTML='<option value="auto">Adaptive</option><option value="high">Ultra detail</option><option value="low">Battery</option>';qualityLabel.append(qualitySelect);let preference='auto';try{preference=localStorage.getItem('home-orb-quality')||'auto'}catch{}if(!['auto','high','low'].includes(preference))preference='auto';qualitySelect.value=preference;
  let renderer,frame=0,last=0,angle=.65,frames=0,inView=false,low=matchMedia('(pointer:coarse)').matches,slow=0,signals=true,failed=false;
- const allowed=()=>!failed&&inView&&!document.hidden&&!root.classList.contains('orb-exploring')&&!root.classList.contains('previewing');
+ const allowed=()=>!failed&&inView&&!document.hidden&&!root.classList.contains('entry-playing')&&!root.classList.contains('orb-exploring')&&!root.classList.contains('previewing');
  const animated=()=>allowed()&&!motion.matches&&!root.classList.contains('ambient-paused');
  function stop(){cancelAnimationFrame(frame);frame=0;last=0;stage.dataset.loop='stopped'}
  function draw(t){frame=0;if(!allowed()||!renderer)return;const elapsed=last?t-last:0;if(animated()){angle+=Math.min(elapsed,70)*.00022;if(elapsed>27&&++slow>18)low=true}else slow=0;last=t;

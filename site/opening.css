@@ -97,3 +97,8 @@
 @media(max-height:540px){.arrival-center{top:40%;width:600px;max-width:95vw;scale:.68;transform:translate(-73.529%,-50%)}.arrival-phase{top:20px}.arrival-readiness{top:auto;bottom:23px;width:230px}.arrival-status{margin-top:5px;min-height:1em}.arrival-skip{bottom:15px;right:15px}}
 @media(prefers-reduced-motion:reduce){.arrival{display:none}.replay-opening{display:none}}
 @media(forced-colors:active){.replay-opening{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
+
+/* Entry performance layer (Dec 12 2026): same opening layers and timing, less hidden work. */
+.arrival-portal,.arrival-gyro,.arrival-atmosphere,.arrival-pane,.arrival-scan,.arrival-cosmos{will-change:transform,opacity}
+.entry-playing .ambient *,.entry-playing .hero-art *,.entry-playing .scroll-cue-mark{animation-play-state:paused}
+@media(max-width:680px){.arrival-portal{width:min(140vw,620px);height:min(140vw,620px)}.portal-b{width:min(175vw,720px);height:min(175vw,720px)}.portal-c{width:min(112vw,520px);height:min(112vw,520px)}}
