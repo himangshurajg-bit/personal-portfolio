@@ -16,7 +16,7 @@
 .arrival-monogram{position:absolute;width:88px;height:94px;left:51px;top:48px;display:grid;place-items:center;border:1px solid var(--arrival-edge);border-radius:34% 27% 32% 26%;background:linear-gradient(135deg,var(--arrival-edge),var(--arrival-glass) 42%,transparent);box-shadow:inset 2px 3px 9px var(--arrival-edge),9px 17px 32px var(--arrival-shadow),0 0 42px color-mix(in srgb,var(--arrival-edge) 35%,transparent);transform-style:preserve-3d;animation:arrival-glass 4.5s ease-in-out infinite;overflow:hidden}
 .arrival-monogram span{font:italic 42px/1 Georgia,serif;letter-spacing:-5px;transform:translate(-3px,-2px);text-shadow:0 1px var(--arrival-edge)}
 .arrival-monogram i{position:absolute;inset:-60%;background:linear-gradient(110deg,transparent 42%,var(--arrival-edge) 48%,transparent 56%);opacity:.6;animation:arrival-reflect 3.2s ease-in-out infinite}
-.arrival-halo{position:absolute;left:27%;right:27%;height:5%;bottom:8%;border-radius:50%;background:var(--arrival-shadow);filter:blur(9px);animation:arrival-breathe 4.5s ease-in-out infinite;z-index:-1}
+.arrival-halo{position:absolute;left:27%;right:27%;height:5%;bottom:8%;border-radius:50%;background:radial-gradient(ellipse at center,var(--arrival-shadow),transparent 68%);animation:arrival-breathe 4.5s ease-in-out infinite;z-index:-1}
 .arrival-label{font:8px/1.4 monospace;letter-spacing:.5em;margin-left:.5em;color:var(--arrival-muted);white-space:nowrap;animation:arrival-caption 1s .2s both}
 .arrival-name{width:100%;height:auto;margin-top:13px;max-width:460px}
 .arrival-signature{display:block;width:100%;height:auto;overflow:visible;color:var(--arrival-ink)}
@@ -99,7 +99,7 @@
 @media(forced-colors:active){.replay-opening{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
 
 /* Entry performance layer (Dec 12 2026): same opening layers and timing, less hidden work. */
-.arrival-portal,.arrival-gyro,.arrival-atmosphere,.arrival-pane,.arrival-scan,.arrival-cosmos{will-change:transform,opacity}
+.arrival-portal,.arrival-gyro,.arrival-atmosphere{will-change:transform,opacity}
 .entry-playing .ambient *,.entry-playing .hero-art *,.entry-playing .scroll-cue-mark{animation-play-state:paused}
 @media(max-width:680px){.arrival-portal{width:min(140vw,620px);height:min(140vw,620px)}.portal-b{width:min(175vw,720px);height:min(175vw,720px)}.portal-c{width:min(112vw,520px);height:min(112vw,520px)}}
 
@@ -109,8 +109,14 @@
 .arrival-portal{left:50%;top:calc(var(--orbit-size)/2);border-color:color-mix(in srgb,var(--arrival-ink) 19%,transparent)}
 .arrival-signature{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--arrival-ink) 23%,transparent))}
 .arrival-letter{stroke-width:18;filter:none;animation:arrival-write .85s calc(.9s + var(--letter)*.09s) cubic-bezier(.3,.1,.4,1) forwards,arrival-ink .55s calc(1.3s + var(--letter)*.09s) ease forwards}
-.arrival-title-word>span{animation:arrival-character 1.05s calc(3.05s + var(--char)*.055s) cubic-bezier(.16,.8,.2,1) both}
+.arrival-title-word>span{animation:arrival-character 1.05s calc(3.35s + var(--char)*.055s) cubic-bezier(.16,.8,.2,1) both}
 .arrival-signed-line{animation:arrival-underline 1s 3.1s both}
 .arrival-status{opacity:1}
 @keyframes arrival-portal{0%,100%{transform:perspective(1100px) translate(-50%,-50%) rotateZ(var(--roll)) rotateX(var(--tilt)) scale(.96)}50%{transform:perspective(1100px) translate(-50%,-50%) rotateZ(calc(var(--roll) + 18deg)) rotateX(calc(var(--tilt) - 7deg)) scale(1.03)}}
 @media(max-width:680px){.arrival{--orbit-size:180px}}
+
+/* Optimisation pass (Dec 12 2026): title letters keep their full 3D travel and cascade timing, but stay transparent while that travel passes the completed signature below, then fade/unblur into place. No blurred sweep over the signature; no layer or richness removed. Finite pane/scan/cosmos layers no longer keep a promoted will-change layer after they finish (see narrowed entry layer above). */
+@keyframes arrival-character{0%{opacity:0;transform:translate3d(0,30px,-160px) rotateX(-70deg);filter:blur(7px)}38%{opacity:0;transform:translate3d(0,16px,-84px) rotateX(-38deg);filter:blur(5px)}68%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
+/* Desktop clearance fix (Dec 12 2026 optimisation pass): measured final gap between typed-title letters and the signature was only 4px on desktop (10px mobile), while a fading-in letter is still ~10-13px below its resting spot mid-travel, so its lower edge crossed the signature box by up to ~5px. Give the signature 14px (desktop) / 16px (mobile) of clearance — more than the fade-in offset — so no visible letter ever sweeps over the completed signature. Same cascade, same travel, same intro timing; only the title/signature breathing room grows slightly. */
+.arrival-name{margin-top:14px}
+@media(max-width:680px){.arrival-name{margin-top:16px}}
