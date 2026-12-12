@@ -102,3 +102,15 @@
 .arrival-portal,.arrival-gyro,.arrival-atmosphere,.arrival-pane,.arrival-scan,.arrival-cosmos{will-change:transform,opacity}
 .entry-playing .ambient *,.entry-playing .hero-art *,.entry-playing .scroll-cue-mark{animation-play-state:paused}
 @media(max-width:680px){.arrival-portal{width:min(140vw,620px);height:min(140vw,620px)}.portal-b{width:min(175vw,720px);height:min(175vw,720px)}.portal-c{width:min(112vw,520px);height:min(112vw,520px)}}
+
+/* Mobile stability layer (Dec 12 2026): portal rings centred on the monogram (portals now live inside .arrival-center at the orbit's centre), the typed name is held until the signature has been written and inked, one signature filter instead of 17, and AA light-theme muted text (5.2:1 on the light base). No layer, effect or theme is removed. */
+.arrival{--orbit-size:218px;--arrival-muted:#3f6b5c}
+.arrival-orbit{width:var(--orbit-size);height:var(--orbit-size)}
+.arrival-portal{left:50%;top:calc(var(--orbit-size)/2);border-color:color-mix(in srgb,var(--arrival-ink) 19%,transparent)}
+.arrival-signature{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--arrival-ink) 23%,transparent))}
+.arrival-letter{stroke-width:18;filter:none;animation:arrival-write .85s calc(.9s + var(--letter)*.09s) cubic-bezier(.3,.1,.4,1) forwards,arrival-ink .55s calc(1.3s + var(--letter)*.09s) ease forwards}
+.arrival-title-word>span{animation:arrival-character 1.05s calc(3.05s + var(--char)*.055s) cubic-bezier(.16,.8,.2,1) both}
+.arrival-signed-line{animation:arrival-underline 1s 3.1s both}
+.arrival-status{opacity:1}
+@keyframes arrival-portal{0%,100%{transform:perspective(1100px) translate(-50%,-50%) rotateZ(var(--roll)) rotateX(var(--tilt)) scale(.96)}50%{transform:perspective(1100px) translate(-50%,-50%) rotateZ(calc(var(--roll) + 18deg)) rotateX(calc(var(--tilt) - 7deg)) scale(1.03)}}
+@media(max-width:680px){.arrival{--orbit-size:180px}}
