@@ -422,3 +422,77 @@ footer nav a[href*="lounge.ai"]{font-weight:500}
 @media(prefers-reduced-motion:no-preference){.music-banner-figure img{transition:transform .3s ease}.music-banner:hover .music-banner-figure img{transform:translateY(-2px)}}
 @media(max-width:800px){.music-banner{grid-template-columns:1fr;padding:24px}.music-banner-figure img{height:220px}.music-banner-title{font-size:32px}}
 @media(max-width:680px){.music-banner{padding:20px;border-radius:22px;margin:8px 0 18px}.music-banner-figure img{height:180px}.music-banner-actions .button{font-size:11px;min-height:48px}}
+
+/* Pill liquid-glass tiles for every tappable option and link (Dec 12 2026).
+   Additive layer using theme variables, so light/dark/devil keep contrast.
+   Primary buttons keep their tinted gradient for readable text and gain pill radius + sheen. */
+:root{--pill-bg:linear-gradient(135deg,color-mix(in srgb,var(--highlight) 42%,transparent),color-mix(in srgb,var(--glass) 55%,var(--bg) 42%) 48%,color-mix(in srgb,var(--accent) 16%,transparent));--pill-bg-hover:linear-gradient(135deg,color-mix(in srgb,var(--highlight) 55%,transparent),color-mix(in srgb,var(--glass) 45%,var(--bg) 38%) 48%,color-mix(in srgb,var(--accent) 24%,transparent));--pill-border:color-mix(in srgb,var(--accent) 38%,var(--highlight));--pill-shadow:inset 0 1px 1px color-mix(in srgb,var(--highlight) 85%,transparent),inset 0 -1px 1px color-mix(in srgb,var(--accent) 18%,transparent),0 6px 18px var(--shadow),0 0 16px color-mix(in srgb,var(--accent) 12%,transparent)}
+.desktop-nav a,.mobile-nav a,.brand,.skip,.button:not(.primary),.glass-control,.theme-picker,.project-filters button,.preview-trigger,.preview-close,.preview-zoom,.orb-controls button,.orb-close,.ambient-toggle,.project-links a,.apk-downloads summary,.release-history summary,.case-study summary,.apk-downloads a,.release-history a,.contact-address,.contact-whatsapp,.contact-telegram,.contact-bmc,.contact-github,.contact-lounge,.lounge-badge-link,footer a,.evidence-note a,.noscript a,.info-card a,.replay-opening,.arrival-skip{border:1px solid var(--pill-border);border-radius:999px;background:var(--pill-bg);box-shadow:var(--pill-shadow);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);touch-action:manipulation;transition:transform .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
+.button,.theme-picker select,.hero-quality-control select,.orb-details select,.orb-render-settings select,.lounge-badge{border-radius:999px}
+.button.primary{box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -12px 20px rgba(255,255,255,.10),0 8px 20px var(--shadow),0 0 18px color-mix(in srgb,var(--accent) 16%,transparent)}
+.desktop-nav a,.header-github,.contact-address,.contact-whatsapp,.contact-telegram,.contact-bmc,.contact-github,.contact-lounge,.lounge-badge-link,footer a,.evidence-note a,.noscript a,.info-card a{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.desktop-nav a{padding:8px 15px;min-height:38px}
+.desktop-nav a:after{display:none}
+.desktop-nav a[aria-current="location"]{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 34%,transparent),color-mix(in srgb,var(--glass) 50%,var(--bg) 40%));border-color:var(--accent);font-weight:600}
+.brand{padding:6px 12px 6px 9px;min-height:44px}
+.skip{padding:12px 20px}
+.header-github{min-height:42px;padding:9px 18px}
+.theme-picker{min-height:42px}
+.theme-picker select{background:var(--pill-bg);border:0;color:var(--ink);box-shadow:none;padding:9px 26px 9px 14px}
+.hero-quality-control select{background:var(--pill-bg);border:0;color:var(--ink);box-shadow:none;min-height:36px;padding:5px 24px 5px 10px}
+.orb-details select,.orb-render-settings select{border:1px solid var(--pill-border);background:var(--pill-bg);box-shadow:var(--pill-shadow);color:var(--ink);min-height:46px;padding:11px 36px 11px 18px}
+.mobile-nav a{display:flex;align-items:center;min-height:50px;padding:12px 19px;margin-top:8px;font-size:14px}
+.mobile-nav a:first-child{margin-top:0}
+.project-filters button{padding:11px 17px;min-height:46px}
+.project-filters button[aria-pressed="true"]{background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 90%,var(--accent)),color-mix(in srgb,var(--ink) 96%,var(--bg)));color:var(--bg);border-color:var(--ink)}
+.preview-trigger{padding:11px 20px;font-weight:600;background:linear-gradient(135deg,color-mix(in srgb,var(--highlight) 50%,transparent),color-mix(in srgb,var(--bg) 74%,transparent))}
+.preview-close,.preview-zoom,.orb-close{padding:11px 18px;min-height:46px}
+.preview-links{gap:10px;flex-wrap:wrap}
+.orb-controls button{padding:10px 16px;min-height:46px;min-width:46px}
+.ambient-toggle{padding:10px 16px;min-height:44px}
+.hero-signal-toggle{min-height:40px;padding:9px 14px}
+.project-links{gap:10px}
+.project-links a{padding:9px 15px;min-height:44px;font-weight:500;text-decoration:none}
+.project-card .project-links a.apk-primary-download{border-radius:999px;min-height:56px}
+.apk-downloads,.release-history{margin:12px 0 0;border-top:1px solid var(--line);font-size:11px}
+.apk-downloads summary,.release-history summary,.case-study summary{margin-top:12px;padding:12px 20px 12px 16px;min-height:48px;font-weight:600}
+summary::marker{color:var(--accent)}
+.apk-download-group li,.release-history li{margin-top:8px}
+.release-history ul{list-style:none;margin:8px 0 0;padding:0}
+.release-history li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.apk-download-group a,.release-history a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;min-height:40px;text-decoration:none}
+.contact-address{margin:12px 0 0 12px;padding:10px 16px;min-height:44px;overflow-wrap:anywhere}
+.contact-whatsapp,.contact-telegram,.contact-bmc,.contact-github,.contact-lounge{margin:12px 10px 0 0;padding:10px 16px;min-height:44px}
+.lounge-badge-link{padding:9px 15px;min-height:42px}
+footer nav{gap:8px;flex-wrap:wrap}
+footer a{padding:8px 14px;min-height:42px}
+.footer-name{padding:10px 18px;min-height:48px}
+.evidence-note a,.noscript a{padding:6px 12px;min-height:36px;margin:0 3px;vertical-align:middle;text-decoration:none}
+.info-card a{padding:9px 15px;min-height:42px;margin-top:10px;text-decoration:none}
+.hero-art .hero-signal-toggle{border-radius:999px;min-height:40px}
+.lounge-badge{border:1px solid var(--pill-border)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.desktop-nav a:hover,.mobile-nav a:hover,.brand:hover,.button:not(.primary):hover,.glass-control:hover,.theme-picker:hover,.project-filters button:hover,.preview-trigger:hover,.preview-close:hover,.preview-zoom:hover,.orb-controls button:hover,.orb-close:hover,.ambient-toggle:hover,.project-links a:hover,.apk-downloads summary:hover,.release-history summary:hover,.case-study summary:hover,.apk-downloads a:hover,.release-history a:hover,.contact-address:hover,.contact-whatsapp:hover,.contact-telegram:hover,.contact-bmc:hover,.contact-github:hover,.contact-lounge:hover,.lounge-badge-link:hover,footer a:hover,.evidence-note a:hover,.noscript a:hover,.replay-opening:hover{transform:translateY(-2px);background:var(--pill-bg-hover);border-color:color-mix(in srgb,var(--accent) 55%,var(--highlight));box-shadow:inset 0 1px 1px color-mix(in srgb,var(--highlight) 90%,transparent),0 10px 24px var(--shadow),0 0 22px color-mix(in srgb,var(--accent) 18%,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+.project-filters button:active,.orb-controls button:active,.preview-trigger:active,.preview-close:active,.preview-zoom:active,.ambient-toggle:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+.desktop-nav a,.mobile-nav a,.brand,.skip,.button:not(.primary),.glass-control,.theme-picker,.project-filters button,.preview-trigger,.preview-close,.preview-zoom,.orb-controls button,.orb-close,.ambient-toggle,.project-links a,.apk-downloads summary,.release-history summary,.case-study summary,.apk-downloads a,.release-history a,.contact-address,.contact-whatsapp,.contact-telegram,.contact-bmc,.contact-github,.contact-lounge,.lounge-badge-link,footer a,.evidence-note a,.noscript a,.replay-opening,.arrival-skip{transition:none!important}
+}
+@media(pointer:coarse){
+.desktop-nav a,.mobile-nav a,.brand,.skip,.button:not(.primary),.glass-control,.theme-picker,.project-filters button,.preview-trigger,.preview-close,.preview-zoom,.orb-controls button,.orb-close,.ambient-toggle,.project-links a,.apk-downloads summary,.release-history summary,.case-study summary,.apk-downloads a,.release-history a,.contact-address,.contact-whatsapp,.contact-telegram,.contact-bmc,.contact-github,.contact-lounge,.lounge-badge-link,footer a,.evidence-note a,.noscript a,.replay-opening,.arrival-skip,.orb-details select,.orb-render-settings select{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(forced-colors:active){
+.desktop-nav a,.mobile-nav a,.brand,.skip,.button:not(.primary),.glass-control,.theme-picker,.project-filters button,.preview-trigger,.preview-close,.preview-zoom,.orb-controls button,.orb-close,.ambient-toggle,.project-links a,.apk-downloads summary,.release-history summary,.case-study summary,.apk-downloads a,.release-history a,.contact-address,.contact-whatsapp,.contact-telegram,.contact-bmc,.contact-github,.contact-lounge,.lounge-badge-link,footer a,.evidence-note a,.noscript a,.replay-opening,.arrival-skip{background:Canvas;color:CanvasText;border:1px solid CanvasText;forced-color-adjust:auto}
+.button.primary,.project-card .project-links a.apk-primary-download{forced-color-adjust:auto}
+}
+@media(max-width:680px){
+.header-github{display:none}
+.brand{flex:none;padding:5px 9px 5px 7px}
+.brand-name{white-space:nowrap}
+.theme-picker select{padding-right:20px}
+.project-links a{min-height:46px;padding:10px 16px}
+.contact-address{margin:12px 0 0}
+footer nav a{padding:8px 12px}
+}
